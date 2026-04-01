@@ -1,5 +1,5 @@
 from expression import Expression
-from fonctions import Exp, Sin
+from fonctions import Exp, Sin, Cos
 from operations import Multiplication
 from polynome import Polynome
 import matplotlib.pyplot as plt
@@ -44,7 +44,7 @@ def main() -> None:
     p = Multiplication(Polynome([1, 0, 1]), Sin(x))  # (x^2 + 1) * sin(x)
 
     afficher_resultat("Polynome f", f, x_test=2.0)
-    afficher_resultat("Sinus g", g, x_test=0.0)
+    afficher_resultat("Sinus g", g, x_test=3.14159265)
     afficher_resultat("Exponentielle h", h, x_test=1.0)
     afficher_resultat("Produit p", p, x_test=1.0)
 

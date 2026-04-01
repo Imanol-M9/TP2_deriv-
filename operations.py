@@ -7,7 +7,8 @@ class Addition(Expression):
     def __init__(self, gauche, droit):
         self.gauche = gauche
         self.droit = droit
-#f
+
+    # f
     def evaluer(self, x: float) -> float:
         """Retourne la valeur numerique de l'expression pour x."""
         return self.gauche.evaluer(x) + self.droit.evaluer(x)

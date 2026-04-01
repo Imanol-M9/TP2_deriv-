@@ -6,7 +6,6 @@ class Polynome(Expression):
 
     def __init__(self, equation):
         self.equation = equation
-        print(self.equation)
 
     def evaluer(self, x: float) -> float:
         """Retourne la valeur numerique de l'expression pour x."""
@@ -27,8 +26,23 @@ class Polynome(Expression):
         """Retourne une representation lisible de l'expression."""
         equation_str = str()
         for degree in range(len(self.equation) - 1, -1, -1):
-            if degree == 0:
+            if self.equation[degree] == 0:
+                pass
+            elif degree == 0:
                 equation_str += f"{self.equation[degree]}"
+            elif degree == 1:
+                if self.equation[degree] == 1:
+                    equation_str += "x + "
+                else:
+                    equation_str += f"{self.equation[degree]}x + "
             else:
-                equation_str += f"{self.equation[degree]}x^{degree} + "
-        return equation_str
+                if self.equation[degree] == 1:
+                    equation_str += f"x^{degree} + "
+                else:
+                    equation_str += f"{self.equation[degree]}x^{degree} + "
+        try:
+            if equation_str[-2] == "+":
+                equation_str = equation_str[: len(equation_str) - 3]
+            return f"({equation_str})"
+        except IndexError:
+            return f"({equation_str})"

@@ -1,4 +1,6 @@
 from expression import Expression
+from operations import Multiplication
+from polynome import Polynome
 import math
 
 
@@ -14,11 +16,11 @@ class Sin(Expression):
 
     def deriver(self) -> "Expression":
         """Retourne l'expression symbolique de la derivee."""
-        return Cos(self.equation)
+        return Multiplication(Cos(self.equation), self.equation.deriver())
 
     def __str__(self) -> str:
         """Retourne une representation lisible de l'expression."""
-        return f"sin({self.equation})"
+        return f"sin{self.equation}"
 
 
 class Cos(Expression):
@@ -33,11 +35,13 @@ class Cos(Expression):
 
     def deriver(self) -> "Expression":
         """Retourne l'expression symbolique de la derivee."""
-        return -Sin(self.equation)
+        return Multiplication(
+            Polynome([-1]), Multiplication(Sin(self.equation), self.equation.deriver)
+        )
 
     def __str__(self) -> str:
         """Retourne une representation lisible de l'expression."""
-        return f"cos({self.equation})"
+        return f"cos{self.equation}"
 
 
 class Exp(Expression):
@@ -52,8 +56,8 @@ class Exp(Expression):
 
     def deriver(self) -> "Expression":
         """Retourne l'expression symbolique de la derivee."""
-        return Exp(self.equation)
+        return Multiplication(self.equation.deriver(), Exp(self.equation))
 
     def __str__(self) -> str:
         """Retourne une representation lisible de l'expression."""
-        return f"e^({self.equation})"
+        return f"e^{self.equation}"
